@@ -87,8 +87,9 @@ function LetterPaper({ recipient, sender, reverse, revisited, onTurn }: {
 }) {
   const letter = LETTERS[recipient];
   const lines = reverse ? ["For our stars", letter.reverse, `Always, ${sender}`]
-    : [`Dear ${recipient},`, ...letter.paragraphs, "With all my love,", `From ${sender}`];
-  const { count, done, finish } = useHandwriting(lines.join("\n"), 44, revisited);
+    : [letter.heading ?? `Dear ${recipient},`, ...letter.paragraphs,
+      letter.closing ?? "With all my love,", letter.signature ?? `From ${sender}`];
+  const { count, done, finish } = useHandwriting(lines.join("\n"), 58, revisited);
   const heading = useRef<HTMLHeadingElement>(null);
   useEffect(() => {
     heading.current?.focus({ preventScroll: true });
@@ -109,7 +110,9 @@ function LetterPaper({ recipient, sender, reverse, revisited, onTurn }: {
       <p className={styles.signature}><strong>{line(2)}</strong></p>
     </> : <>
       <h1 ref={heading} tabIndex={-1}>{line(0)}</h1>
-      <div className={styles.letterBody}>{letter.paragraphs.map((p, i) => <p key={p}>{line(i + 1)}</p>)}</div>
+      <div className={styles.letterBody}>{letter.paragraphs.map((p, i) => <p key={p}>
+        {letter.emphasisIndex === i ? <strong>{line(i + 1)}</strong> : line(i + 1)}
+      </p>)}</div>
       <p className={styles.signature}>{line(letter.paragraphs.length + 1)}<br /><strong>{line(letter.paragraphs.length + 2)}</strong></p>
     </>}
     <div className={styles.letterActions}>

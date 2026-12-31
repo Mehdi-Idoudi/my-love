@@ -26,6 +26,7 @@ try {
   const desktop = await browser.newContext({ viewport: { width: 1440, height: 900 } });
   const pages = [];
   for (const [context, path, name] of [[mobile, "/", "Ioana"], [desktop, "/mehdi", "Mehdi"]]) {
+    const letterHeading = name === "Ioana" ? "To my dearest Ioana, my soulmate ♡" : "Dear Mehdi,";
     const page = await context.newPage();
     await page.goto("http://127.0.0.1:3016" + path);
     await page.getByRole("heading", { name: "Hello, " + name }).waitFor();
@@ -35,8 +36,12 @@ try {
       await page.screenshot({ path: `gift-${name}-test.png`, fullPage: true });
     }
     await page.getByRole("button", { name: "Open your letter" }).click();
-    await page.getByRole("heading", { name: "Dear " + name + "," }).waitFor();
+    await page.getByRole("heading", { name: letterHeading }).waitFor();
     await page.getByRole("button", { name: "Show full letter" }).click();
+    if (name === "Ioana") {
+      await page.getByText("My love, there is a rare beauty in you that words can only approach, never quite capture. It lives in the tenderness of your heart, in the warmth of your smile, in the little expressions that make you unmistakably you. You have a way of making even the simplest moments feel worth keeping, as though life itself becomes a little more beautiful whenever you are part of it.", { exact: true }).first().waitFor();
+      await page.getByText("Your Mehdi ♡", { exact: true }).first().waitFor();
+    }
     assert.equal(await page.getByRole("link", { name: /Continue to our game/ }).getAttribute("href"),
       `/play/DA7E01?as=${name.toLowerCase()}`);
     if (process.env.GIFT_SCREENSHOTS) {
@@ -46,7 +51,7 @@ try {
     await page.getByRole("button", { name: /Turn the letter over/ }).click();
     await page.getByRole("heading", { name: "For our stars" }).waitFor();
     await page.getByRole("button", { name: /Back to the letter/ }).click();
-    await page.getByRole("heading", { name: "Dear " + name + "," }).waitFor();
+    await page.getByRole("heading", { name: letterHeading }).waitFor();
     pages.push(page);
     console.log(name + ": gift flow passed");
   }
