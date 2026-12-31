@@ -62,6 +62,10 @@ export const ChatState = schema({
   id: t.uint32().default(0), playerId: t.string().default(""),
   name: t.string().default(""), text: t.string().default(""),
 }, "ChatState");
+export const MusicState = schema({
+  trackIndex: t.uint8().default(0), playing: t.boolean().default(false),
+  position: t.float64().default(0), startedAt: t.float64().default(0),
+}, "MusicState");
 
 export const DateState = schema({
   name: t.string().default(""),
@@ -71,5 +75,6 @@ export const DateState = schema({
   restaurant: RestaurantState,
   activity: ActivityState,
   chat: t.map(ChatState),
+  music: MusicState,
 }, "DateState");
 export type DateState = SchemaType<typeof DateState>;

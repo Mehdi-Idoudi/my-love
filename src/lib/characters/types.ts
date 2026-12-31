@@ -16,8 +16,8 @@ export type Appearance = {
 export const CHARACTER_IDS: CharacterId[] = ["adrian", "mira"];
 export const CHARACTER_NAMES: Record<CharacterId, string> = { adrian: "Adrian", mira: "Mira" };
 export const DEFAULT_APPEARANCES: Record<CharacterId, Appearance> = {
-  adrian: { hair: "Crop", outfit: "Coat", hairColor: "#3a302c", outfitColor: "#496c60", accentColor: "#d7ad69", skinColor: "#b98160" },
-  mira: { hair: "Long", outfit: "Jacket", hairColor: "#51352c", outfitColor: "#667a82", accentColor: "#d7ad69", skinColor: "#c79372" },
+  adrian: { hair: "Crop", outfit: "Coat", hairColor: "#3a302c", outfitColor: "#496c60", accentColor: "#d7ad69", skinColor: "#f0dfd1" },
+  mira: { hair: "Long", outfit: "Jacket", hairColor: "#51352c", outfitColor: "#667a82", accentColor: "#d7ad69", skinColor: "#f5e5d9" },
 };
 
 export const CLIP_NAMES = ["Idle", "Walk", "Run", "TurnLeft", "TurnRight", "Wave", "Sit", "Hug", "Dance"] as const;

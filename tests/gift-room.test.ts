@@ -36,6 +36,12 @@ test("Ioana and Mehdi enter the same room directly with fixed characters", { tim
     assert.equal(ioana.state.players.get(ioana.sessionId)?.name, "Ioana");
     assert.equal(ioana.state.players.get(ioana.sessionId)?.character, "mira");
     assert.equal(ioana.state.started, true);
+    mehdi.send("music", { action: "toggle", expectedIndex: 0 });
+    await until(() => mehdi.state.music.playing && ioana.state.music.playing);
+    mehdi.send("music", { action: "next", expectedIndex: 0 });
+    await until(() => mehdi.state.music.trackIndex === 1 && ioana.state.music.trackIndex === 1);
+    ioana.send("music", { action: "previous", expectedIndex: 1 });
+    await until(() => mehdi.state.music.trackIndex === 0 && ioana.state.music.trackIndex === 0);
     mehdi.send("chat", "  Hello, Ioana!  ");
     await until(() => ioana.state.chat.size === 1);
     assert.equal([...ioana.state.chat.values()][0]?.text, "Hello, Ioana!");

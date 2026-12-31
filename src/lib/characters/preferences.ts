@@ -1,7 +1,7 @@
 import { CHARACTER_IDS, DEFAULT_APPEARANCES, type Appearance, type CharacterId } from "./types";
 
 type Preferences = Record<CharacterId, Appearance>;
-const KEY = "everafter.character-appearance.v1";
+const KEY = "everafter.character-appearance.v2";
 const EVENT = "everafter-character-appearance";
 const defaults = JSON.stringify(DEFAULT_APPEARANCES);
 let memory = defaults;

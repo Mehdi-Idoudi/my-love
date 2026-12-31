@@ -1,0 +1,9 @@
+.music { position: absolute; left: 18px; top: 143px; z-index: 11; pointer-events: auto; display: flex; align-items: center; gap: 8px; min-height: 42px; max-width: min(340px, calc(100vw - 36px)); padding: 5px 10px; color: #f5e8d5; border: 1px solid #d3bd8b55; border-radius: 24px; background: #202a26e8; box-shadow: 0 3px 18px #17201b30; backdrop-filter: blur(8px); }
+.note { color: #e6bd82; font-size: 19px; }
+.track { min-width: 75px; display: flex; flex: 1; flex-direction: column; gap: 1px; line-height: 1.15; }
+.track b { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font: 500 13px Georgia, serif; }
+.track small { color: #d7bc89; font-size: 10px; }
+.play, .skip { display: grid; place-items: center; min-width: 30px; height: 30px; border: 1px solid #d3bd8b45; border-radius: 50%; background: #354235; color: #fff1df; cursor: pointer; }
+.play { padding: 0 11px; min-width: 34px; font-weight: 700; }
+.skip { font-size: 21px; line-height: 1; }
+@media (max-width: 600px) { .music { left: 10px; top: 128px; max-width: calc(100vw - 20px); } .track { max-width: 120px; } }

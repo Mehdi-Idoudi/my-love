@@ -9,14 +9,16 @@ import { EMPTY_ACTIVITY, type ActivityView } from "../locations/activity";
 import { DEFAULT_APPEARANCES } from "../characters/types";
 import { GIFT_PLAYERS, GIFT_ROOM_CODE, type GiftPlayer } from "./gift-room";
 import type { ChatMessage } from "./chat";
+import { EMPTY_MUSIC, type MusicView } from "./music";
 
 type Status = "idle" | "connecting" | "connected" | "reconnecting" | "disconnected";
 export type SessionView = {
   status: Status; code: string; selfId: string; name: string; started: boolean; players: PlayerWire[]; error: string; pair: PairView; restaurant: RestaurantView; activity: ActivityView;
   chat: ChatMessage[];
+  music: MusicView;
 };
 type Frame = { at: number; players: PlayerWire[]; pair: PairView; activity: ActivityView };
-const empty: SessionView = { status: "idle", code: "", selfId: "", name: "", started: false, players: [], error: "", pair: EMPTY_PAIR, restaurant: EMPTY_RESTAURANT, activity: EMPTY_ACTIVITY, chat: [] };
+const empty: SessionView = { status: "idle", code: "", selfId: "", name: "", started: false, players: [], error: "", pair: EMPTY_PAIR, restaurant: EMPTY_RESTAURANT, activity: EMPTY_ACTIVITY, chat: [], music: EMPTY_MUSIC };
 let view = empty;
 let room: Room<unknown, RoomView> | null = null;
 let pending: Promise<void> | null = null;
@@ -40,7 +42,7 @@ function update(next: SessionView) {
   const metadata = (v: SessionView) => JSON.stringify([
     v.status, v.code, v.selfId, v.name, v.started, v.error,
     v.pair.version, v.pair.kind, v.pair.phase, v.pair.from, v.pair.to,
-    v.restaurant, v.chat,
+    v.restaurant, v.chat, v.music.trackIndex, v.music.playing, v.music.position, v.music.startedAt,
     v.activity.fountain, v.activity.movie, v.activity.wheelPhase, v.activity.gamePhase, v.activity.round, v.activity.sequence, v.activity.players,
     v.players.map((p) => [p.id, p.name, p.character, p.appearance, p.ready, p.connected]),
   ]);
@@ -86,7 +88,8 @@ function attach(next: Room<unknown, RoomView>) {
     if (frames.length > 24) frames.shift();
     revision++;
     const chat = Array.from(state.chat.values(), (m) => ({ id: m.id, playerId: m.playerId, name: m.name, text: m.text }));
-    update({ status: view.status, code: next.roomId, selfId: next.sessionId, name: state.name, started: state.started, players, pair, restaurant, activity, chat, error: view.error });
+    const music: MusicView = { trackIndex: state.music.trackIndex, playing: state.music.playing, position: state.music.position, startedAt: state.music.startedAt };
+    update({ status: view.status, code: next.roomId, selfId: next.sessionId, name: state.name, started: state.started, players, pair, restaurant, activity, chat, music, error: view.error });
   }
   next.onStateChange(receive);
   next.onDrop(() => {

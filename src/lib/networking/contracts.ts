@@ -3,6 +3,7 @@ import type { ActorState } from "../city/runtime";
 import type { PairView } from "../city/couple";
 import type { ActivityView, ActivityPlayer } from "../locations/activity";
 import type { ChatMessage } from "./chat";
+import type { MusicView } from "./music";
 
 export const TICK_SECONDS = 0.05;
 export const ROOM_CODE = /^[A-F0-9]{6}$/;
@@ -24,6 +25,7 @@ export type PlayerView = ActorState & {
 
 export type RoomView = {
   chat: Map<string, ChatMessage>;
+  music: MusicView;
   name: string;
   started: boolean;
   players: Map<string, PlayerWire>;

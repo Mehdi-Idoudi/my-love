@@ -22,6 +22,8 @@ Open http://localhost:3000 for Ioana’s letter or http://localhost:3000/mehdi f
 
 Open **Chat** in the game or press Enter to write a room message. Both partners see the shared conversation and a brief speech bubble above the sender’s character.
 
+The **Music** controls play the MP3s in `public/music/`. Play, pause, previous, next and track changes are shared by both players. Tracks advance to the next song when they finish. Phones may require a tap before sound starts.
+
 The two URLs select identities and characters. They do not authenticate a person’s identity. Add account authentication if the deployment must prevent someone else from using either URL.
 
 For a phone on the same Wi-Fi, open the computer's LAN address on port 3000. The default game endpoint uses that same hostname on port 2567. Both ports must be reachable from the phone. For separate networks, deploy the web app and game service to publicly reachable endpoints.
@@ -51,7 +53,7 @@ Host the persistent Colyseus server separately from the Vercel website. `render.
 
 ## Controls
 
-Desktop uses WASD or arrows, Shift to run, E to interact, drag to look and the wheel to zoom. Touch uses the left joystick, right-side run toggle and contextual interaction button. Drag the scene to look. Open Controls for camera sensitivity and recentering. Approach a bench to sit or a nearby partner to hug. Characters lets each player customize their own appearance and play animations.
+Desktop uses WASD or arrows, Shift to run, E to interact, drag to look and the wheel to zoom. Touch uses the left joystick, right-side run toggle and contextual interaction button. Drag the scene to look. Open Controls for camera sensitivity and recentering. Approach a bench to sit or a nearby partner to hug. Characters lets each player customize their own appearance and play animations. Both characters start with fair skin tones.
 
 Open **Together** near your partner to request a hug, hand holding, kiss, synchronized dance, shared bench seating, wave, flowers or selfie. The recipient can accept or decline. Either player can cancel an active interaction. Sit together requires both players to be in front of the same bench. Selfies are captured locally at the shared countdown midpoint and can be saved with **Save photo**.
 

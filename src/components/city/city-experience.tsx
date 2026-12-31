@@ -12,6 +12,7 @@ import { CoupleControls } from "./couple-controls";
 import { RestaurantControls } from "./restaurant-controls";
 import { LocationControls } from "./location-controls";
 import { RoomChat } from "./room-chat";
+import { RoomMusic } from "./room-music";
 import type { ChatMessage } from "@/lib/networking/chat";
 import { DESTINATIONS, type LocationContext } from "@/lib/locations";
 import { EMPTY_RESTAURANT, type DiningContext, type RestaurantView } from "@/lib/city/restaurant";
@@ -312,6 +313,7 @@ export function CityExperience({ roomCode, initialCharacter = "adrian", giftPlay
           {mapOpen && scene && <aside className="map-panel"><div className="map-heading"><strong>Location map</strong><button type="button" onClick={() => setMapOpen(false)} aria-label="Close map">×</button></div><CityMap world={scene.world} marker={marker} partnerMarker={partnerMarker} location={location.id} /></aside>}
           <Joystick runtime={runtime} />
           {online && <RoomChat session={session} />}
+          {online && <RoomMusic session={session} />}
           {scene && <RestaurantControls context={dining} session={session} online={online} runtime={runtime} world={scene.world} localOrders={localOrders} setLocalOrders={setLocalOrders} />}
           {online && <LocationControls context={location} session={session} />}
           <div className="interaction-controls">

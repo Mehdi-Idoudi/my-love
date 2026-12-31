@@ -5,8 +5,9 @@ import { createRuntime, interact, nearbyInteraction, playAction, stepRuntime, ty
 import { isPairKind, type PairKind } from "../src/lib/city/couple";
 import { ACTIONS, TICK_SECONDS, type MoveInput } from "../src/lib/networking/contracts";
 import { parseLook } from "../src/lib/networking/appearance";
-import { ActivityPlayerState, ActivityState, ChatState, DateState, MealState, PairState, PlayerState, RestaurantState } from "./state";
+import { ActivityPlayerState, ActivityState, ChatState, DateState, MealState, MusicState, PairState, PlayerState, RestaurantState } from "./state";
 import { CHAT_HISTORY, cleanChat } from "../src/lib/networking/chat";
+import { MUSIC_TRACKS } from "../src/lib/networking/music";
 import { CoupleMachine } from "./couple-machine";
 import { RestaurantMachine } from "./restaurant-machine";
 import { DestinationMachine } from "./destination-machine";
@@ -54,6 +55,7 @@ export class DateRoom extends Room<{ state: DateState }> {
     this.state.pair = new PairState();
     this.state.restaurant = new RestaurantState();
     this.state.activity = new ActivityState();
+    this.state.music = new MusicState();
     this.state.name = this.giftRoom ? "Our date" : typeof options?.name === "string" && options.name.trim() ? options.name.trim().slice(0, 40) : "Private date";
     this.state.started = false;
     await this.setPrivate(true);
@@ -74,6 +76,26 @@ export class DateRoom extends Room<{ state: DateState }> {
         if (oldest === undefined) break;
         this.state.chat.delete(oldest);
       }
+    });
+    this.onMessage("music", (client, value: unknown) => {
+      const player = this.state.players.get(client.sessionId);
+      if (!player?.connected || !this.state.started || !value || typeof value !== "object") return;
+      const command = value as { action?: unknown; expectedIndex?: unknown };
+      const music = this.state.music;
+      if (!Number.isSafeInteger(command.expectedIndex) || command.expectedIndex !== music.trackIndex) return;
+      if (command.action === "toggle") {
+        if (music.playing) music.position = Math.max(0, (Date.now() - music.startedAt) / 1000);
+        else music.startedAt = Date.now() - music.position * 1000;
+        music.playing = !music.playing;
+      } else if (command.action === "next" || command.action === "ended") {
+        music.trackIndex = (music.trackIndex + 1) % MUSIC_TRACKS.length;
+        music.position = 0;
+        music.startedAt = Date.now();
+      } else if (command.action === "previous") {
+        music.trackIndex = (music.trackIndex + MUSIC_TRACKS.length - 1) % MUSIC_TRACKS.length;
+        music.position = 0;
+        music.startedAt = Date.now();
+      } else return;
     });
     this.onMessage("ready", (client, value: unknown) => {
       if (this.giftRoom) return;

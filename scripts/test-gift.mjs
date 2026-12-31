@@ -66,6 +66,13 @@ try {
     await page.getByRole("button", { name: "Map", exact: true }).waitFor({ timeout: 90000 });
     assert.ok(page.url().includes("/play/DA7E01"));
   }
+  const playMusic = pages[1].getByRole("button", { name: "Play music for both players" });
+  await playMusic.click();
+  await pages[0].getByRole("button", { name: "Pause music for both players" }).waitFor();
+  await pages[1].getByRole("button", { name: "Pause music for both players" }).waitFor();
+  await pages[0].getByRole("button", { name: "Next song" }).click();
+  await pages[1].getByText("Love Story", { exact: true }).waitFor();
+  await pages[0].getByText("Love Story", { exact: true }).waitFor();
   for (const page of pages) await page.getByRole("button", { name: /Chat/ }).click();
   await pages[1].getByRole("textbox", { name: "Message" }).fill("Hello, my love!");
   await pages[1].getByRole("button", { name: "Send" }).click();
