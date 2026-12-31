@@ -1,0 +1,22 @@
+.control {
+  position: fixed;
+  z-index: 30;
+  right: max(16px, env(safe-area-inset-right));
+  bottom: max(14px, env(safe-area-inset-bottom));
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 40px;
+  padding: 8px 13px;
+  border: 1px solid #b57882a0;
+  border-radius: 999px;
+  background: #fff6edd9;
+  color: #72434c;
+  box-shadow: 0 4px 17px #4f29351e;
+  backdrop-filter: blur(8px);
+  font: 600 12px/1.2 Arial, Helvetica, sans-serif;
+  cursor: pointer;
+}
+.control span { color: #a35065; font-size: 17px; }
+.control:focus-visible { outline: 2px solid #8c4255; outline-offset: 3px; }

@@ -5,6 +5,7 @@ import { useEffect, useRef, useState } from "react";
 import { LETTERS } from "./letters";
 import { giftGameUrl } from "@/lib/networking/gift-room";
 import { Ink, useHandwriting } from "./handwriting";
+import { LetterSong } from "./letter-song";
 import styles from "./love-letter.module.css";
 
 type Name = "Ioana" | "Mehdi";
@@ -135,6 +136,7 @@ export function LoveLetter({ recipient, sender }: { recipient: Name; sender: Nam
     setStage(window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "letter" : "opening");
   }
   return <main className={`${styles.gift} ${stage === "letter" || stage === "reverse" ? styles.reading : ""}`}>
+    <LetterSong />
     <div className={styles.glow} aria-hidden="true" />
     <div className={styles.stars} aria-hidden="true">
       {Array.from({ length: 28 }, (_, i) => <i key={i} style={{

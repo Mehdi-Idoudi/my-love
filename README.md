@@ -102,7 +102,7 @@ Original rigged GLBs live in `public/characters/`. Run `npm run characters:build
 Mobile browser emulation covers touch behavior. Physical iOS and Android devices still need performance and connectivity testing.
 # Love-letter entrance
 
-The homepage `/` opens Ioana’s letter from Mehdi. Visit `/mehdi` for Mehdi’s letter from Ioana. Both use an animated rose envelope and a handwritten reveal. Select Show full letter to skip the typing animation. Edit the letter messages in src/components/gift/love-letter.tsx.
+The homepage `/` opens Ioana’s letter from Mehdi. Visit `/mehdi` for Mehdi’s letter from Ioana. Both use an animated rose envelope and a handwritten reveal. Select Show full letter to skip the typing animation. The supplied video’s audio plays softly on these pages and in the room waiting screen, then stops when the game opens. The player can tap the discreet audio control if the browser blocks autoplay.
 
 Edit the paragraphs and hidden messages in `src/components/gift/letters.ts`. The visual styling lives in `src/components/gift/love-letter.module.css`.
 

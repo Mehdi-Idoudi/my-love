@@ -30,6 +30,13 @@ try {
     const page = await context.newPage();
     await page.goto("http://127.0.0.1:3016" + path);
     await page.getByRole("heading", { name: "Hello, " + name }).waitFor();
+    await page.locator("audio").waitFor({ state: "attached" });
+    assert.match(await page.locator("audio").getAttribute("src"), /\/lettersong\//);
+    await page.waitForFunction(() => {
+      const audio = document.querySelector("audio");
+      return !!audio && (audio.readyState >= HTMLMediaElement.HAVE_CURRENT_DATA || audio.error !== null);
+    }, null, { timeout: 20000 });
+    assert.equal(await page.locator("audio").evaluate((audio) => audio.error?.message ?? null), null);
     assert.equal(await page.getByRole("navigation").count(), 0);
     if (process.env.GIFT_SCREENSHOTS) {
       await page.waitForTimeout(1500);
@@ -58,10 +65,12 @@ try {
   await pages[1].getByRole("link", { name: /Continue to our game/ }).click();
   const firstJoin = pages[1].getByRole("button", { name: /Join our world/ });
   await firstJoin.waitFor();
+  assert.equal(await pages[1].locator("audio").count(), 1);
   await pages[1].waitForFunction(() => Array.from(document.querySelectorAll("button")).some((b) => b.textContent?.includes("Join our world") && !b.disabled));
   assert.equal(await firstJoin.isEnabled(), true);
   await firstJoin.click();
   await pages[1].getByRole("button", { name: "Map", exact: true }).waitFor({ timeout: 90000 });
+  assert.equal(await pages[1].locator("audio").count(), 0);
   await pages[0].getByRole("link", { name: /Continue to our game/ }).click();
   for (const page of [pages[0]]) {
     const join = page.getByRole("button", { name: /Join our world/ });
@@ -69,6 +78,7 @@ try {
     await page.getByText("Both hearts are connected.", { exact: true }).waitFor({ timeout: 15000 });
     if (page === pages[0]) await join.click();
     await page.getByRole("button", { name: "Map", exact: true }).waitFor({ timeout: 90000 });
+    assert.equal(await page.locator("audio").count(), 0);
     assert.ok(page.url().includes("/play/DA7E01"));
   }
   const playMusic = pages[1].getByRole("button", { name: "Play music for both players" });
