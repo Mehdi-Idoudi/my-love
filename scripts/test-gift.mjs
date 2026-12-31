@@ -73,6 +73,9 @@ try {
   await pages[0].getByRole("button", { name: "Next song" }).click();
   await pages[1].getByText("Love Story", { exact: true }).waitFor();
   await pages[0].getByText("Love Story", { exact: true }).waitFor();
+  await pages[1].getByRole("button", { name: "Next song" }).click();
+  await pages[0].getByText("Hijo de la Luna", { exact: true }).waitFor();
+  await pages[1].getByText("Hijo de la Luna", { exact: true }).waitFor();
   for (const page of pages) await page.getByRole("button", { name: /Chat/ }).click();
   await pages[1].getByRole("textbox", { name: "Message" }).fill("Hello, my love!");
   await pages[1].getByRole("button", { name: "Send" }).click();
