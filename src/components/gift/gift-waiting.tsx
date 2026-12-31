@@ -4,7 +4,6 @@ import Link from "next/link";
 import { GIFT_PLAYERS, GIFT_ROOM_CODE, type GiftPlayer } from "@/lib/networking/gift-room";
 import { leaveLiveRoom, type SessionView } from "@/lib/networking/session";
 import styles from "./gift-waiting.module.css";
-import { LetterSong } from "./letter-song";
 
 export function GiftWaiting({ player, session, onJoin, onRetry }: {
   player: GiftPlayer; session: SessionView; onJoin: () => void; onRetry: () => void;
@@ -13,7 +12,6 @@ export function GiftWaiting({ player, session, onJoin, onRetry }: {
   const solo = player === "mehdi" && both && session.players.filter((p) => p.connected).length === 1;
   const other = player === "ioana" ? "mehdi" : "ioana";
   return <main className={styles.page}>
-    <LetterSong />
     <div className={styles.stars} aria-hidden="true">
       {Array.from({ length: 24 }, (_, i) => <i key={i} style={{ left: `${(i * 37 + 9) % 100}%`, top: `${(i * 47 + 3) % 100}%`, animationDelay: `${-i % 6}s` }} />)}
     </div>

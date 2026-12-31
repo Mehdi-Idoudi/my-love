@@ -1,14 +1,20 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
+import { usePathname } from "next/navigation";
 import styles from "./letter-song.module.css";
 
 const source = "/lettersong/" + encodeURIComponent("Love Story X Golden Brown 🌹🏰 (mashup by Sounder).mp4");
+const STOP_EVENT = "everafter:background-song-stop";
 
 export function LetterSong() {
+  const pathname = usePathname();
   const audio = useRef<HTMLAudioElement>(null);
   const [playing, setPlaying] = useState(false);
   const [blocked, setBlocked] = useState(false);
+  const [stoppedPath, setStoppedPath] = useState<string | null>(null);
+  const allowedRoute = pathname === "/" || pathname === "/mehdi" || pathname === "/play/DA7E01";
+  const active = allowedRoute && stoppedPath !== pathname;
 
   const start = useCallback(() => {
     const player = audio.current;
@@ -23,10 +29,20 @@ export function LetterSong() {
   }, []);
 
   useEffect(() => {
+    const stopForGame = () => setStoppedPath(pathname);
+    window.addEventListener(STOP_EVENT, stopForGame);
+    return () => window.removeEventListener(STOP_EVENT, stopForGame);
+  }, [pathname]);
+
+  useEffect(() => {
     const player = audio.current;
     if (!player) return;
-    player.volume = 0.18;
+    player.volume = 0.25;
     player.loop = true;
+    if (!active) {
+      player.pause();
+      return;
+    }
     const gesture = () => start();
     document.addEventListener("pointerdown", gesture, { once: true, passive: true });
     document.addEventListener("keydown", gesture, { once: true });
@@ -34,11 +50,8 @@ export function LetterSong() {
     return () => {
       document.removeEventListener("pointerdown", gesture);
       document.removeEventListener("keydown", gesture);
-      player.pause();
-      player.removeAttribute("src");
-      player.load();
     };
-  }, [start]);
+  }, [active, start]);
 
   function toggle() {
     const player = audio.current;
@@ -50,6 +63,7 @@ export function LetterSong() {
     }
   }
 
+  if (!allowedRoute || stoppedPath === pathname) return null;
   return <>
     <audio ref={audio} src={source} preload="auto" aria-hidden="true" />
     <button type="button" className={styles.control} onClick={toggle}

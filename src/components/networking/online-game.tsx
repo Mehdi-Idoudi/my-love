@@ -18,7 +18,12 @@ export function OnlineGame({ code, giftPlayer }: { code: string; giftPlayer?: Gi
   const self = session.code === code && session.players.find((p) => p.id === session.selfId && (!giftPlayer || p.name === GIFT_PLAYERS[giftPlayer].name));
   if (giftPlayer && (!self || !session.started || !joined)) {
     return <GiftWaiting player={giftPlayer} session={session}
-      onJoin={() => { if (self && session.started && session.status === "connected") setJoined(true); }}
+      onJoin={() => {
+        if (self && session.started && session.status === "connected") {
+          setJoined(true);
+          window.dispatchEvent(new Event("everafter:background-song-stop"));
+        }
+      }}
       onRetry={() => setAttempt((n) => n + 1)} />;
   }
   if (!self || !session.started) {

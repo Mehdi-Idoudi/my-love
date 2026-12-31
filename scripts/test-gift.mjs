@@ -43,6 +43,10 @@ try {
       await page.screenshot({ path: `gift-${name}-test.png`, fullPage: true });
     }
     await page.getByRole("button", { name: "Open your letter" }).click();
+    await page.waitForFunction(() => {
+      const audio = document.querySelector("audio");
+      return !!audio && !audio.paused && audio.currentTime > 0;
+    }, null, { timeout: 12000 });
     await page.getByRole("heading", { name: letterHeading }).waitFor();
     await page.getByRole("button", { name: "Show full letter" }).click();
     if (name === "Ioana") {
@@ -66,6 +70,10 @@ try {
   const firstJoin = pages[1].getByRole("button", { name: /Join our world/ });
   await firstJoin.waitFor();
   assert.equal(await pages[1].locator("audio").count(), 1);
+  await pages[1].waitForFunction(() => {
+    const audio = document.querySelector("audio");
+    return !!audio && !audio.paused && audio.currentTime > 0;
+  }, null, { timeout: 12000 });
   await pages[1].waitForFunction(() => Array.from(document.querySelectorAll("button")).some((b) => b.textContent?.includes("Join our world") && !b.disabled));
   assert.equal(await firstJoin.isEnabled(), true);
   await firstJoin.click();
