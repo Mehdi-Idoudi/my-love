@@ -65,7 +65,7 @@ export function LetterSong() {
 
   if (!allowedRoute || stoppedPath === pathname) return null;
   return <>
-    <audio ref={audio} src={source} preload="auto" aria-hidden="true" />
+    <audio ref={audio} src={source} preload="auto" autoPlay aria-hidden="true" />
     <button type="button" className={styles.control} onClick={toggle}
       aria-label={playing ? "Pause the letter song" : "Play the letter song"}>
       <span aria-hidden="true">{playing ? "♫" : "♪"}</span>
