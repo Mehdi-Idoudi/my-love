@@ -1,0 +1,21 @@
+.chat { position: absolute; left: 18px; top: 88px; z-index: 12; display: flex; flex-direction: column; align-items: flex-start; gap: 8px; pointer-events: auto; color: #f5e8d5; }
+.toggle, .panel { background: #30262c; border: 1px solid #a98278; box-shadow: 0 8px 26px #26182345; }
+.toggle { border-radius: 24px; padding: 9px 16px; color: inherit; font: inherit; cursor: pointer; display: flex; gap: 8px; align-items: center; }
+.toggle small { background: #b96e81; color: white; border-radius: 12px; padding: 1px 6px; }
+.panel { order: 1; width: min(310px, calc(100vw - 36px)); border-radius: 18px; padding: 14px; }
+.panel header { display: flex; align-items: baseline; justify-content: space-between; border-bottom: 1px solid #765b5d; padding-bottom: 9px; }
+.panel header strong { font-family: Georgia, serif; font-size: 20px; font-weight: 400; }
+.panel header span, .empty { font-size: 12px; color: #d2b7ad; }
+.messages { height: min(220px, 32vh); overflow-y: auto; overscroll-behavior: contain; padding: 8px 2px; }
+.message { margin-bottom: 10px; overflow-wrap: anywhere; }
+.message b { font-size: 11px; color: #e3a5b1; }
+.message p { margin: 2px 0; font-size: 14px; line-height: 1.4; }
+.panel form { display: flex; gap: 6px; }
+.panel input { min-width: 0; flex: 1; border: 1px solid #936e70; background: #231c22; color: #fff2e2; border-radius: 9px; padding: 9px; font: inherit; font-size: 16px; user-select: text; }
+.panel form button { border: 0; border-radius: 9px; padding: 0 12px; background: #d99aaa; color: #301e28; font-weight: 600; cursor: pointer; }
+.panel form button:disabled { opacity: .5; cursor: default; }
+.bubble { max-width: 190px; width: max-content; padding: 7px 12px; border-radius: 15px; background: #fff1df; color: #48303a; font: 500 13px/1.3 system-ui, sans-serif; text-align: center; overflow-wrap: anywhere; box-shadow: 0 3px 12px #35232b44; position: relative; pointer-events: none; animation: bubble-life 8s both; }
+.bubble::after { content: ""; position: absolute; bottom: -5px; left: calc(50% - 5px); width: 10px; height: 10px; background: #fff1df; transform: rotate(45deg); }
+@keyframes bubble-life { 0% { opacity: 0; } 5%, 85% { opacity: 1; } 100% { opacity: 0; } }
+@media (max-width: 600px) { .chat { left: 10px; top: 76px; } .panel { width: min(290px, calc(100vw - 20px)); } }
+@media (prefers-reduced-motion: reduce) { .bubble { animation: bubble-life 8s steps(1) both; } }

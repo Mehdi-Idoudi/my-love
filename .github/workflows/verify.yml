@@ -1,0 +1,24 @@
+name: Verify
+on:
+  push:
+  pull_request:
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run check
+      - run: npm run test:city
+      - run: npm run test:characters
+      - run: npm run test:gift-room
+      - run: npm run test:multiplayer
+      - run: npm run test:couples
+      - run: npm run test:restaurant
+      - run: npm run test:destinations
+      - run: npm run server:build
+      - run: npm run build

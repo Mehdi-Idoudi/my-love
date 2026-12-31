@@ -1,0 +1,61 @@
+{
+  "name": "everafter-date",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "lint": "eslint .",
+    "typecheck": "tsc --noEmit",
+    "check": "npm run lint && npm run typecheck",
+    "test:city": "tsc -p tsconfig.city-test.json && node --test .city-test/tests/city.test.js",
+    "city:atlas": "node scripts/build-city-atlas.mjs",
+    "characters:build": "node scripts/build-characters.mjs",
+    "test:characters": "node scripts/validate-characters.mjs",
+    "server:dev": "tsx watch server/index.ts",
+    "server:build": "esbuild server/index.ts --bundle --platform=node --format=esm --packages=external --outfile=dist-server/index.mjs",
+    "server:start": "node dist-server/index.mjs",
+    "test:multiplayer": "tsx --test tests/multiplayer.test.ts",
+    "test:couples": "tsx --test tests/couples.test.ts",
+    "test:restaurant": "tsx --test tests/restaurant.test.ts",
+    "test:destinations": "tsx --test tests/destinations.test.ts",
+    "test:destinations:browser": "node scripts/test-destinations-browser.mjs",
+    "test:gift": "node scripts/test-gift.mjs",
+    "test:gift-room": "tsx --test tests/gift-room.test.ts",
+    "test:browser": "node scripts/run-browser-test.mjs"
+  },
+  "engines": {
+    "node": ">=20.9.0"
+  },
+  "dependencies": {
+    "@colyseus/schema": "^5.0.53",
+    "@colyseus/sdk": "^0.18.11",
+    "@colyseus/ws-transport": "^0.18.7",
+    "@fontsource/caveat": "^6.0.2",
+    "@fontsource/dancing-script": "^6.0.2",
+    "@react-three/drei": "^10.7.9",
+    "@react-three/fiber": "^9.8.2",
+    "colyseus": "^0.18.13",
+    "next": "^16.5.3",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "three": "^0.188.0"
+  },
+  "devDependencies": {
+    "@tailwindcss/postcss": "^4.3.5",
+    "@types/node": "^26.6.12",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "@types/three": "^0.188.0",
+    "esbuild": "^0.28.2",
+    "eslint": "^9.39.5",
+    "eslint-config-next": "^16.5.3",
+    "playwright": "^1.66.1",
+    "postcss": "^8.5.35",
+    "sharp": "^0.35.6",
+    "tailwindcss": "^4.3.5",
+    "tsx": "^4.23.18",
+    "typescript": "^6.0.3"
+  }
+}
