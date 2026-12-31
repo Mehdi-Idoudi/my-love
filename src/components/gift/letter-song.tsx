@@ -44,11 +44,11 @@ export function LetterSong() {
       return;
     }
     const gesture = () => start();
-    document.addEventListener("pointerdown", gesture, { once: true, passive: true });
+    document.addEventListener("click", gesture, { once: true });
     document.addEventListener("keydown", gesture, { once: true });
     start();
     return () => {
-      document.removeEventListener("pointerdown", gesture);
+      document.removeEventListener("click", gesture);
       document.removeEventListener("keydown", gesture);
     };
   }, [active, start]);

@@ -142,6 +142,14 @@ export function LoveLetter({ recipient, sender }: { recipient: Name; sender: Nam
         animationDelay: `${-(i % 7)}s`, width: i % 4 === 0 ? 3 : 2, height: i % 4 === 0 ? 3 : 2,
       }} />)}
     </div>
+    <div className={styles.motes} aria-hidden="true">
+      {Array.from({ length: 14 }, (_, i) => <span key={i} style={{
+        left: `${(i * 29 + 11) % 100}%`,
+        top: `${(i * 41 + 17) % 100}%`,
+        animationDelay: `${-(i % 8) * 0.8}s`,
+        animationDuration: `${11 + i % 6}s`,
+      }}>{i % 3 === 0 ? "♡" : "✧"}</span>)}
+    </div>
     <Sprig className={styles.sprigTop} /><Sprig className={styles.sprigBottom} />
     {stage === "envelope" || stage === "opening" ? <div className={styles.arrival}>
       <Greeting recipient={recipient} />
