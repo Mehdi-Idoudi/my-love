@@ -51,7 +51,12 @@ try {
     await page.getByRole("button", { name: "Show full letter" }).click();
     if (name === "Ioana") {
       await page.getByText("My love, there is a rare beauty in you that words can only approach, never quite capture. It lives in the tenderness of your heart, in the warmth of your smile, in the little expressions that make you unmistakably you. You have a way of making even the simplest moments feel worth keeping, as though life itself becomes a little more beautiful whenever you are part of it.", { exact: true }).first().waitFor();
+      assert.equal(await page.getByLabel(/Page \d of 3/).count(), 1);
+      await page.getByRole("button", { name: /Continue reading/ }).click();
+      await page.getByRole("button", { name: /Continue reading/ }).click();
       await page.getByText("Your Mehdi ♡", { exact: true }).first().waitFor();
+    } else {
+      await page.getByRole("button", { name: /Continue reading/ }).click();
     }
     assert.equal(await page.getByRole("link", { name: /Continue to our game/ }).getAttribute("href"),
       `/play/DA7E01?as=${name.toLowerCase()}`);

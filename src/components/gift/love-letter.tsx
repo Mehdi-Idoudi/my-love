@@ -86,6 +86,10 @@ function LetterPaper({ recipient, sender, reverse, revisited, onTurn }: {
   recipient: Name; sender: Name; reverse: boolean; revisited: boolean; onTurn: () => void;
 }) {
   const letter = LETTERS[recipient];
+  const pages = reverse ? [] : Array.from({ length: Math.ceil(letter.paragraphs.length / 2) }, (_, page) =>
+    letter.paragraphs.slice(page * 2, page * 2 + 2));
+  const [page, setPage] = useState(0);
+  const current = pages[page] ?? [];
   const lines = reverse ? ["For our stars", letter.reverse, `Always, ${sender}`]
     : [letter.heading ?? `Dear ${recipient},`, ...letter.paragraphs,
       letter.closing ?? "With all my love,", letter.signature ?? `From ${sender}`];
@@ -109,15 +113,30 @@ function LetterPaper({ recipient, sender, reverse, revisited, onTurn }: {
       <p className={styles.reverseText}>{line(1)}</p>
       <p className={styles.signature}><strong>{line(2)}</strong></p>
     </> : <>
-      <h1 ref={heading} tabIndex={-1}>{line(0)}</h1>
-      <div className={styles.letterBody}>{letter.paragraphs.map((p, i) => <p key={p}>
-        {letter.emphasisIndex === i ? <strong>{line(i + 1)}</strong> : line(i + 1)}
-      </p>)}</div>
-      <p className={styles.signature}>{line(letter.paragraphs.length + 1)}<br /><strong>{line(letter.paragraphs.length + 2)}</strong></p>
+      {page === 0
+        ? <h1 ref={heading} tabIndex={-1}>{line(0)}</h1>
+        : <p className={styles.pageWhisper}>A little more, from my heart</p>}
+      <div className={styles.letterBody}>{current.map((p, localIndex) => {
+        const i = page * 2 + localIndex;
+        return <p key={p}>{letter.emphasisIndex === i ? <strong>{line(i + 1)}</strong> : line(i + 1)}</p>;
+      })}</div>
+      {page === pages.length - 1 && <p className={styles.signature}>{line(letter.paragraphs.length + 1)}<br /><strong>{line(letter.paragraphs.length + 2)}</strong></p>}
     </>}
     <div className={styles.letterActions}>
-      <button className={styles.turn} onClick={onTurn}>{reverse ? "← Back to the letter" : "Turn the letter over ↗"}</button>
-      <Link className={styles.gameLink} href={giftGameUrl(recipient === "Ioana" ? "ioana" : "mehdi")}>Continue to our game <span aria-hidden="true">→</span></Link>
+      {reverse ? <>
+        <button className={styles.turn} onClick={onTurn}>← Back to the letter</button>
+        <Link className={styles.gameLink} href={giftGameUrl(recipient === "Ioana" ? "ioana" : "mehdi")}>Continue to our game <span aria-hidden="true">→</span></Link>
+      </> : <>
+        {page > 0 && <button className={styles.pageBack} onClick={() => setPage(page - 1)}>← Previous</button>}
+        <span className={styles.pageCount} aria-label={`Page ${page + 1} of ${pages.length}`}>
+          {Array.from({ length: pages.length }, (_, i) => <i key={i} className={i === page ? styles.currentPage : ""} />)}
+          {page + 1} / {pages.length}
+        </span>
+        {page < pages.length - 1
+          ? <button className={styles.pageNext} onClick={() => setPage(page + 1)}>Continue reading <span aria-hidden="true">→</span></button>
+          : <button className={styles.pageNext} onClick={onTurn}>Turn the letter over <span aria-hidden="true">↗</span></button>}
+        <Link className={styles.gameLink} href={giftGameUrl(recipient === "Ioana" ? "ioana" : "mehdi")}>Continue to our game <span aria-hidden="true">→</span></Link>
+      </>}
     </div>
   </article>;
 }
